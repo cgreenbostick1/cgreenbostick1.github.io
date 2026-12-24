@@ -135,6 +135,44 @@
       padding: 28px;
       margin-top: 40px;
     }
+    
+    .education-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px;
+  margin-top: 20px;
+}
+
+.education-card {
+  border-left: 5px solid var(--blue);
+  background: #f8fbfe;
+  padding: 22px;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px #00000010;
+}
+
+.education-card h3 {
+  color: var(--navy);
+  margin: 8px 0;
+  font-size: 21px;
+}
+
+.degree {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--blue);
+  margin: 12px 0;
+}
+
+.education-year {
+  display: inline-block;
+  background: #dceefb;
+  color: var(--navy);
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 14px;
+  font-weight: bold;
+}
   </style>
 </head>
 
@@ -221,20 +259,32 @@
       </div>
     </section>
 
-  <section id="education">
+<section id="education">
   <h2>Education</h2>
 
-  <h3>California State University, Dominguez Hills</h3>
-  <p>
-    Bachelor of Science in Computer Science<br>
-    Expected graduation: Spring 2027
-  </p>
+  <div class="education-grid">
 
-  <h3>West Los Angeles College</h3>
-  <p>
-    Associate Degree in Business Administration<br>
-    Expected graduation: Spring 2027
-  </p>
+    <div class="education-card">
+      <div class="education-year">Expected Spring 2027</div>
+      <h3>California State University, Dominguez Hills</h3>
+      <p class="degree">Bachelor of Science in Computer Science</p>
+      <p>
+        Focus areas: Robotics, artificial intelligence, reinforcement learning,
+        and autonomous systems.
+      </p>
+    </div>
+
+    <div class="education-card">
+      <div class="education-year">Expected Spring 2027</div>
+      <h3>West Los Angeles College</h3>
+      <p class="degree">Associate Degree in Business Administration</p>
+      <p>
+        Academic background in business, management, and organizational
+        decision-making.
+      </p>
+    </div>
+
+  </div>
 </section>
     
     <section>
