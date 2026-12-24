@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chyna Green-Bostick | Robotics Researcher</title>
+  <title>Chyna Green-Bostick | Robotics</title>
 
   <style>
     :root {
       --navy: #102a43;
       --blue: #2474a6;
+      --light-blue: #dceefb;
       --light: #f4f7fb;
       --text: #263238;
       --white: #ffffff;
@@ -27,22 +28,50 @@
       line-height: 1.6;
     }
 
-    header {
-      background: var(--navy);
+    .hero {
+      background: linear-gradient(135deg, #102a43, #2474a6);
       color: white;
-      padding: 70px 20px;
-      text-align: center;
+      min-height: 560px;
+      padding: 70px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 55px;
     }
 
-    header h1 {
-      font-size: 42px;
-      margin: 0 0 10px;
+    .hero-text {
+      max-width: 650px;
     }
 
-    header p {
-      font-size: 20px;
-      margin: 8px auto;
-      max-width: 750px;
+    .eyebrow {
+      color: #b9e6ff;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      margin: 15px 0 8px;
+    }
+
+    .hero h2 {
+      font-size: 30px;
+      font-weight: normal;
+      margin: 0 0 20px;
+    }
+
+    .hero-text > p:not(.eyebrow) {
+      font-size: 19px;
+    }
+
+    .hero-image img {
+      width: 330px;
+      height: 330px;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 5px solid white;
+      box-shadow: 0 12px 30px #0005;
     }
 
     nav {
@@ -86,27 +115,60 @@
       padding-bottom: 8px;
     }
 
-    .project-grid {
+    .project-grid,
+    .education-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      margin-top: 20px;
+    }
+
+    .project,
+    .education-card {
+      border-radius: 10px;
+      padding: 22px;
+      background: #f8fbfe;
+      box-shadow: 0 3px 10px #00000010;
     }
 
     .project {
       border: 1px solid #d9e2ec;
-      border-radius: 10px;
-      padding: 20px;
-      background: #fbfdff;
     }
 
-    .project h3 {
+    .project h3,
+    .education-card h3 {
       color: var(--blue);
       margin-top: 0;
     }
 
+    .education-card {
+      border-left: 5px solid var(--blue);
+    }
+
+    .education-card h3 {
+      color: var(--navy);
+      font-size: 21px;
+    }
+
+    .degree {
+      color: var(--blue);
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .education-year {
+      display: inline-block;
+      background: var(--light-blue);
+      color: var(--navy);
+      padding: 5px 10px;
+      border-radius: 15px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
     .tag {
       display: inline-block;
-      background: #dceefb;
+      background: var(--light-blue);
       color: var(--navy);
       padding: 5px 10px;
       margin: 4px;
@@ -128,6 +190,11 @@
       background: var(--navy);
     }
 
+    .button-outline {
+      background: transparent;
+      border: 2px solid white;
+    }
+
     footer {
       text-align: center;
       background: var(--navy);
@@ -135,56 +202,58 @@
       padding: 28px;
       margin-top: 40px;
     }
-    
-    .education-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 22px;
-  margin-top: 20px;
-}
 
-.education-card {
-  border-left: 5px solid var(--blue);
-  background: #f8fbfe;
-  padding: 22px;
-  border-radius: 8px;
-  box-shadow: 0 3px 10px #00000010;
-}
+    @media (max-width: 750px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 55px 25px;
+      }
 
-.education-card h3 {
-  color: var(--navy);
-  margin: 8px 0;
-  font-size: 21px;
-}
+      .hero h1 {
+        font-size: 40px;
+      }
 
-.degree {
-  font-size: 18px;
-  font-weight: bold;
-  color: var(--blue);
-  margin: 12px 0;
-}
+      .hero h2 {
+        font-size: 25px;
+      }
 
-.education-year {
-  display: inline-block;
-  background: #dceefb;
-  color: var(--navy);
-  padding: 5px 10px;
-  border-radius: 15px;
-  font-size: 14px;
-  font-weight: bold;
-}
+      .hero-image img {
+        width: 260px;
+        height: 260px;
+      }
+
+      nav a {
+        display: inline-block;
+        margin: 5px 8px;
+      }
+    }
   </style>
 </head>
 
 <body>
 
-  <header>
-    <h1>Chyna Green-Bostick</h1>
-    <p>Computer Science Researcher | Robotics | Reinforcement Learning</p>
-    <p>
-      Interested in multi-robot systems, autonomous decision-making,
-      and prize-collecting route planning under budget constraints.
-    </p>
+  <header class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">COMPUTER SCIENCE • ROBOTICS • AI</p>
+
+      <h1>Chyna Green-Bostick</h1>
+
+      <h2>Hello, I’m Chyna. I build robots!</h2>
+
+      <p>
+        I am interested in multi-robot systems, reinforcement learning,
+        autonomous decision-making, and prize-collecting route planning
+        under budget constraints.
+      </p>
+
+      <a class="button" href="#projects">View My Projects</a>
+      <a class="button button-outline" href="#contact">Contact Me</a>
+    </div>
+
+    <div class="hero-image">
+      <img src="robot.jpg" alt="Robot built by Chyna Green-Bostick">
+    </div>
   </header>
 
   <nav>
@@ -199,11 +268,13 @@
 
     <section id="about">
       <h2>About Me</h2>
+
       <p>
-        I am a computer science student and robotics researcher interested in
-        developing intelligent systems that allow multiple robots to make
-        efficient decisions in complex environments.
+        I am a computer science student interested in developing intelligent
+        systems that allow multiple robots to make efficient decisions in
+        complex environments.
       </p>
+
       <p>
         My current interests include multi-agent reinforcement learning,
         task coordination, route planning, and optimization for autonomous robots.
@@ -212,6 +283,7 @@
 
     <section id="research">
       <h2>Research Interests</h2>
+
       <span class="tag">Multi-Robot Systems</span>
       <span class="tag">Reinforcement Learning</span>
       <span class="tag">Robot Learning</span>
@@ -228,69 +300,95 @@
 
         <div class="project">
           <h3>Budget-Constrained Multi-Robot Routing</h3>
+
           <p>
             A multi-robot prize-collecting routing problem in which robots
             coordinate their routes while operating under individual or shared
-            travel budgets. The objective is to maximize the total collected
-            prize.
+            travel budgets.
           </p>
-          <p><strong>Methods:</strong> Multi-agent reinforcement learning, route optimization, task allocation</p>
+
+          <p>
+            <strong>Objective:</strong> Maximize the total collected prize.
+          </p>
+
+          <p>
+            <strong>Methods:</strong> Multi-agent reinforcement learning,
+            route optimization, and task allocation.
+          </p>
         </div>
 
         <div class="project">
-  <h3>Physical Robot Platform</h3>
-  <p>
-    A small autonomous robot platform used to test learned policies,
-    motor control, power systems, and sensor-based navigation in the
-    real world.
-  </p>
-  <p><strong>Tools:</strong> Motor driver, sensors, embedded programming</p>
-</div>
+          <h3>Physical Robot Platform</h3>
+
+          <p>
+            A small autonomous robot platform used to test learned policies,
+            motor control, power systems, and sensor-based navigation in the
+            real world.
+          </p>
+
+          <p>
+            <strong>Tools:</strong> Motor driver, sensors, and embedded programming.
+          </p>
+        </div>
 
         <div class="project">
           <h3>Robot Learning and Simulation</h3>
+
           <p>
             Simulation-based experiments for training and evaluating robot
             policies before transferring them to physical robotic systems.
           </p>
-          <p><strong>Focus:</strong> Policy learning, coordination, evaluation, and sim-to-real testing</p>
+
+          <p>
+            <strong>Focus:</strong> Policy learning, coordination, evaluation,
+            and sim-to-real testing.
+          </p>
         </div>
 
       </div>
     </section>
 
-<section id="education">
-  <h2>Education</h2>
+    <section id="education">
+      <h2>Education</h2>
 
-  <div class="education-grid">
+      <div class="education-grid">
 
-    <div class="education-card">
-      <div class="education-year">Expected Spring 2027</div>
-      <h3>California State University, Dominguez Hills</h3>
-      <p class="degree">Bachelor of Science in Computer Science</p>
-      <p>
-        Focus areas: Robotics, artificial intelligence, reinforcement learning,
-        and autonomous systems.
-      </p>
-    </div>
+        <div class="education-card">
+          <div class="education-year">Expected Spring 2027</div>
 
-    <div class="education-card">
-      <div class="education-year">Expected Spring 2027</div>
-      <h3>West Los Angeles College</h3>
-      <p class="degree">Associate Degree in Business Administration</p>
-      <p>
-        Academic background in business, management, and organizational
-        decision-making.
-      </p>
-    </div>
+          <h3>California State University, Dominguez Hills</h3>
 
-  </div>
-</section>
-    
+          <p class="degree">
+            Bachelor of Science in Computer Science
+          </p>
 
+          <p>
+            Focus areas: Robotics, artificial intelligence, reinforcement
+            learning, and autonomous systems.
+          </p>
+        </div>
+
+        <div class="education-card">
+          <div class="education-year">Expected Spring 2027</div>
+
+          <h3>West Los Angeles College</h3>
+
+          <p class="degree">
+            Associate Degree in Business Administration
+          </p>
+
+          <p>
+            Academic background in business, management, and organizational
+            decision-making.
+          </p>
+        </div>
+
+      </div>
+    </section>
 
     <section id="contact">
       <h2>Contact</h2>
+
       <p>
         I am interested in research collaborations and opportunities involving
         robotics, reinforcement learning, and autonomous systems.
@@ -303,10 +401,6 @@
       <a class="button" href="mailto:YOUR-EMAIL@example.com">
         Email Me
       </a>
-
-      <!-- Add a résumé link later:
-      <a class="button" href="resume.pdf">Résumé</a>
-      -->
     </section>
 
   </main>
