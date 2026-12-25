@@ -141,6 +141,19 @@
       margin-top: 0;
     }
 
+    .project h4 {
+      color: var(--navy);
+      margin-top: 25px;
+      margin-bottom: 10px;
+    }
+
+    .project-video {
+      width: 100%;
+      border-radius: 10px;
+      margin: 15px 0;
+      box-shadow: 0 4px 12px #0002;
+    }
+
     .education-card {
       border-left: 5px solid var(--blue);
     }
@@ -195,6 +208,21 @@
       border: 2px solid white;
     }
 
+    .about-content {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .about-photo {
+      width: 190px;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 4px solid var(--light-blue);
+      box-shadow: 0 4px 12px #0002;
+    }
+
     footer {
       text-align: center;
       background: var(--navy);
@@ -227,34 +255,12 @@
         display: inline-block;
         margin: 5px 8px;
       }
+
+      .about-content {
+        flex-direction: column;
+        text-align: center;
+      }
     }
-    .about-content {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-}
-
-.about-photo {
-  width: 190px;
-  height: 230px;
-  object-fit: cover;
-  border-radius: 12px;
-  border: 4px solid var(--light-blue);
-  box-shadow: 0 4px 12px #0002;
-}
-
-@media (max-width: 700px) {
-  .about-content {
-    flex-direction: column;
-    text-align: center;
-  }
-}
-    .project-video {
-  width: 100%;
-  border-radius: 10px;
-  margin-bottom: 15px;
-  box-shadow: 0 4px 12px #0002;
-}
   </style>
 </head>
 
@@ -279,7 +285,7 @@
     </div>
 
     <div class="hero-image">
-    <img src="robot-built.webp.jpeg" alt="Robot built by Chyna Green-Bostick">
+      <img src="robot-built.webp.jpeg" alt="Robot built by Chyna Green-Bostick">
     </div>
   </header>
 
@@ -293,31 +299,33 @@
 
   <main>
 
- <section id="about">
-  <h2>About Me</h2>
+    <section id="about">
+      <h2>About Me</h2>
 
-  <div class="about-content">
-    <img
-  class="about-photo"
-  src="professional_photo.jpeg"
-  alt="Chyna Green-Bostick"
->
+      <div class="about-content">
+        <img
+          class="about-photo"
+          src="professional_photo.jpeg"
+          alt="Chyna Green-Bostick"
+        >
 
-    <div>
-      <p>
-        I am a fourth-year senior majoring in Computer Science and a robotics
-        researcher interested in developing intelligent systems that allow
-        multiple robots to make efficient decisions in complex environments.
-      </p>
+        <div>
+          <p>
+            I am a fourth-year senior majoring in Computer Science and a
+            robotics researcher interested in developing intelligent systems
+            that allow multiple robots to make efficient decisions in complex
+            environments.
+          </p>
 
-      <p>
-        My current interests include multi-agent reinforcement learning,
-        task coordination, route planning, and optimization for autonomous robots.
-      </p>
-    </div>
-  </div>
-</section>
-    
+          <p>
+            My current interests include multi-agent reinforcement learning,
+            task coordination, route planning, and optimization for autonomous
+            robots.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section id="research">
       <h2>Research Interests</h2>
 
@@ -353,32 +361,43 @@
             route optimization, and task allocation.
           </p>
         </div>
-        
-<div class="project">
 
-  <h3>Physical Robot Platform</h3>
+        <div class="project">
+          <h3>Physical Robot Platform</h3>
 
-  <p>
-    A small autonomous robot platform used to test learned policies,
-    motor control, power systems, and sensor-based navigation in the real world.
-  </p>
+          <p>
+            A small autonomous robot platform used to test learned policies,
+            motor control, power systems, and sensor-based navigation in the
+            real world.
+          </p>
 
-  <p>
-    <strong>Tools:</strong> Motor driver, sensors, and embedded programming.
-  </p>
+          <p>
+            <strong>Tools:</strong> Motor driver, sensors, and embedded programming.
+          </p>
 
-  <p>
-    A physical prototype I built that shows the robot chassis, motor system,
-    battery pack, wiring, and embedded controller used for autonomous robotics
-    experiments.
-  </p>
+          <p>
+            A physical prototype I built that shows the robot chassis, motor
+            system, battery pack, wiring, and embedded controller used for
+            autonomous robotics experiments.
+          </p>
 
-  <video class="project-video" controls>
-    <source src="robot-demo.mp4" type="video/mp4">
-    Your browser does not support the video.
-  </video>
+          <video class="project-video" controls>
+            <source src="robot-demo.mp4" type="video/mp4">
+            Your browser does not support the video.
+          </video>
 
-</div>
+          <h4>Outdoor Robot Test</h4>
+
+          <video class="project-video" controls>
+            <source src="robot-demo-april.mp4" type="video/mp4">
+            Your browser does not support the video.
+          </video>
+
+          <p>
+            A short outdoor movement test demonstrating the robot operating
+            on a sidewalk.
+          </p>
+        </div>
 
         <div class="project">
           <h3>Robot Learning and Simulation</h3>
@@ -443,7 +462,12 @@
         robotics, reinforcement learning, and autonomous systems.
       </p>
 
-      <a class="button" href="https://github.com/cgreenbostick1" target="_blank">
+      <a
+        class="button"
+        href="https://github.com/cgreenbostick1"
+        target="_blank"
+        rel="noopener"
+      >
         GitHub
       </a>
 
